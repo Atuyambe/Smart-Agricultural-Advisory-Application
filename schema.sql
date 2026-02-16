@@ -1,38 +1,34 @@
--- Use standard SQL where possible.
--- Note: SQLite uses AUTOINCREMENT, MySQL uses AUTO_INCREMENT.
--- This schema is optimized for the current environment but easily portable.
-
 CREATE TABLE IF NOT EXISTS farmers (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    name TEXT NOT NULL,
-    phone TEXT NOT NULL,
-    crop_type TEXT NOT NULL,
-    location TEXT DEFAULT 'Kyera Farm, Mbarara'
+    id INTEGER PRIMARY KEY,
+    name VARCHAR(255) NOT NULL,
+    phone VARCHAR(20) NOT NULL,
+    crop_type VARCHAR(100) NOT NULL,
+    location VARCHAR(255) DEFAULT 'Kyera Farm, Mbarara'
 );
 
 CREATE TABLE IF NOT EXISTS weather_cache (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    city TEXT NOT NULL,
-    temp REAL,
-    humidity INTEGER,
-    rainfall REAL,
+    id INTEGER PRIMARY KEY,
+    city VARCHAR(100) NOT NULL,
+    temp DECIMAL(5,2),
+    humidity INT,
+    rainfall DECIMAL(5,2),
     forecast_json TEXT,
     cached_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
 CREATE TABLE IF NOT EXISTS advisory_log (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    farmer_id INTEGER,
-    alert_type TEXT,
+    id INTEGER PRIMARY KEY,
+    farmer_id INT,
+    alert_type VARCHAR(255),
     message TEXT,
-    severity TEXT,
+    severity VARCHAR(20),
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
 CREATE TABLE IF NOT EXISTS pending_sms (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    phone TEXT NOT NULL,
-    message TEXT NOT NULL,
-    status TEXT DEFAULT 'pending',
+    id INTEGER PRIMARY KEY,
+    phone VARCHAR(20) NOT NULL,
+    message VARCHAR(255) NOT NULL,
+    status VARCHAR(20) DEFAULT 'pending',
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );

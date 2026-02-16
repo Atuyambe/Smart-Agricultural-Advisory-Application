@@ -8,7 +8,14 @@ try {
     // Read schema
     $sql = file_get_contents('schema.sql');
 
-    // In SQLite, exec() can run multiple statements separated by ;
+    // Simple adaptation for MySQL if needed
+    if (DB_TYPE === 'mysql') {
+        $sql = str_replace('INTEGER PRIMARY KEY', 'INTEGER PRIMARY KEY AUTO_INCREMENT', $sql);
+    } else {
+        $sql = str_replace('INTEGER PRIMARY KEY', 'INTEGER PRIMARY KEY AUTOINCREMENT', $sql);
+    }
+
+    // In most PDO drivers, exec() can run multiple statements separated by ;
     $pdo->exec($sql);
     echo "Tables created successfully.\n";
 

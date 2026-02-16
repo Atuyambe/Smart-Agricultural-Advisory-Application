@@ -1,19 +1,30 @@
 <?php
 // includes/db.php
 
-// In a real production environment, these would be in a .env file or similar
-define('DB_TYPE', 'sqlite');
+// Database Configuration
+// If using DDEV, it automatically sets the IS_DDEV_PROJECT environment variable.
+$is_ddev = getenv('IS_DDEV_PROJECT') === 'true';
 
-if (DB_TYPE === 'sqlite') {
-    $db_path = __DIR__ . '/../kyera_farm.db';
-    $dsn = "sqlite:" . $db_path;
-    $user = null;
-    $pass = null;
+if ($is_ddev) {
+    define('DB_TYPE', 'mysql');
+    $dsn = "mysql:host=db;dbname=db;charset=utf8mb4";
+    $user = "db";
+    $pass = "db";
 } else {
-    // MySQL configuration example
-    $dsn = "mysql:host=localhost;dbname=kyera_farm;charset=utf8mb4";
-    $user = "root";
-    $pass = "";
+    // Default to SQLite for standalone testing, or switch to 'mysql'
+    define('DB_TYPE', 'sqlite');
+
+    if (DB_TYPE === 'sqlite') {
+        $db_path = __DIR__ . '/../kyera_farm.db';
+        $dsn = "sqlite:" . $db_path;
+        $user = null;
+        $pass = null;
+    } else {
+        // Standard MySQL configuration example
+        $dsn = "mysql:host=localhost;dbname=kyera_farm;charset=utf8mb4";
+        $user = "root";
+        $pass = "";
+    }
 }
 
 try {
